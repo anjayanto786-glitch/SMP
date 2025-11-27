@@ -1,0 +1,1135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+    --primary: #6c63ff;
+    --primary-dark: #5752d4;
+    --secondary: #f0f0f0;
+    --accent: #ff6b6b;
+    --text: #333;
+    --text-light: #666;
+    --background: #f8f9fa;
+    --white: #ffffff;
+    --shadow: 0 8px 30px rgba(0,0,0,0.1);
+    --radius: 16px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 40px 20px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    background: linear-gradient(135deg, var(--white) 0%, #f8f9fa 100%);
+}
+
+h1 {
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-size: 2.5em;
+    font-weight: 700;
+}
+
+h2 {
+    color: var(--text);
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+h3 {
+    color: var(--text);
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.page {
+    display: none;
+    background: var(--white);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+    min-height: 60vh;
+}
+
+.active {
+    display: block;
+}
+
+/* Button Styles */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    margin: 10px 5px;
+    transition: var(--transition);
+    text-decoration: none;
+    text-align: center;
+    justify-content: center;
+}
+
+.btn.primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+}
+
+.btn.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(108, 99, 255, 0.4);
+}
+
+.btn.secondary {
+    background: var(--secondary);
+    color: var(--text);
+}
+
+.btn.secondary:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+.btn.large {
+    padding: 18px 40px;
+    font-size: 18px;
+}
+
+/* Dashboard Styles */
+.hero-section {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.subtitle {
+    font-size: 1.2em;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+.feature-card {
+    padding: 30px;
+    background: linear-gradient(135deg, #f8f9fa 0%, var(--white) 100%);
+    border-radius: var(--radius);
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid #e0e0e0;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.feature-icon {
+    font-size: 3em;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+}
+
+/* Body Shapes Overview */
+.body-shapes-overview {
+    margin: 50px 0;
+}
+
+.shapes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.shape-card {
+    text-align: center;
+    padding: 25px;
+    background: var(--white);
+    border-radius: var(--radius);
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.shape-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.shape-visual {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    position: relative;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.shape-visual::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--white);
+}
+
+/* Body Shape Visuals */
+.hourglass::before {
+    width: 40px;
+    height: 80px;
+    border-radius: 20px;
+}
+
+.rectangle::before {
+    width: 60px;
+    height: 80px;
+    border-radius: 8px;
+}
+
+.inverted-triangle::before {
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-bottom: 80px solid var(--white);
+}
+
+.triangle::before {
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-top: 80px solid var(--white);
+}
+
+.apple::before {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+}
+
+.cta-section {
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: var(--radius);
+    color: var(--white);
+    margin-top: 40px;
+}
+
+.cta-section p {
+    font-size: 1.3em;
+    margin-bottom: 20px;
+}
+
+/* Quiz Styles */
+.quiz-header {
+    margin-bottom: 30px;
+}
+
+.quiz-progress {
+    background: var(--secondary);
+    padding: 20px;
+    border-radius: var(--radius);
+    margin-bottom: 20px;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.progress-bar {
+    height: 12px;
+    background-color: #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    width: 0%;
+    transition: width 0.5s ease;
+    border-radius: 6px;
+}
+
+.question {
+    margin-bottom: 30px;
+}
+
+.question h3 {
+    font-size: 1.4em;
+    margin-bottom: 20px;
+    color: var(--text);
+}
+
+.options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.option {
+    padding: 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    background: var(--white);
+    font-weight: 500;
+}
+
+.option:hover {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, #f8f9fa 0%, #e8f4ff 100%);
+    transform: translateY(-2px);
+}
+
+.option.selected {
+    border-color: var(--primary);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    color: var(--white);
+    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    gap: 15px;
+}
+
+/* Result Styles */
+.result-container {
+    text-align: center;
+    padding: 20px;
+}
+
+.result-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: var(--white);
+    padding: 40px;
+    border-radius: var(--radius);
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.result-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+}
+
+.result-title {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.result-shape {
+    font-size: 1.2em;
+    opacity: 0.9;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.result-description {
+    font-size: 1.1em;
+    line-height: 1.6;
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+}
+/* Result Styles - Tambahkan setelah .result-description */
+.body-shape-result {
+    font-size: 3em;
+    margin: 20px 0;
+    background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+/* Alternatif warna lain yang bisa digunakan */
+/* 
+.body-shape-result {
+    color: #ff6b6b; // Merah coral
+}
+
+.body-shape-result {
+    color: #6c63ff; // Ungu primary
+}
+
+.body-shape-result {
+    color: #00b894; // Hijau tosca
+}
+
+.body-shape-result {
+    color: #fd79a8; // Pink
+}
+
+.body-shape-result {
+    color: #e17055; // Oranye
+}
+*/
+
+.result-actions {
+    margin-top: 30px;
+}
+
+/* Recommendation Styles */
+.recommendation-section {
+    margin-bottom: 40px;
+}
+
+.recommendation-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.recommendation-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.recommendation-card {
+    padding: 30px;
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    border: 1px solid #e0e0e0;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.recommendation-card.positive {
+    border-top: 4px solid #4CAF50;
+}
+
+.recommendation-card.negative {
+    border-top: 4px solid #f44336;
+}
+
+.recommendation-card h4 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+    font-size: 1.3em;
+}
+
+.recommendation-card.positive h4 {
+    color: #4CAF50;
+}
+
+.recommendation-card.negative h4 {
+    color: #f44336;
+}
+
+.recommendation-list {
+    list-style: none;
+    padding: 0;
+}
+
+.recommendation-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.recommendation-list li:last-child {
+    border-bottom: none;
+}
+
+.recommendation-list li::before {
+    content: '•';
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .page {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    h2 {
+        font-size: 1.6em;
+    }
+    
+    .features {
+        grid-template-columns: 1fr;
+    }
+    
+    .shapes-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .options {
+        grid-template-columns: 1fr;
+    }
+    
+    .navigation {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+        margin: 5px 0;
+    }
+    
+    .result-card {
+        padding: 25px 20px;
+    }
+    
+    .recommendation-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    animation: fadeIn 0.6s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.bounce {
+    animation: bounce 0.6s ease;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+}
+/* Shape Image Styles */
+.shape-image {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--primary);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shape-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.shape-card:hover .shape-image img {
+    transform: scale(1.1);
+}
+
+/* Tetap pertahankan shape visual sebagai fallback */
+.shape-visual {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    position: relative;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 3px solid var(--primary);
+}
+
+/* Body Shape Visuals (sebagai fallback) */
+.hourglass::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 80px;
+    border-radius: 20px;
+    background: var(--white);
+}
+
+.rectangle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 80px;
+    border-radius: 8px;
+    background: var(--white);
+}
+
+.inverted-triangle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-bottom: 80px solid var(--white);
+}
+
+.triangle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-top: 80px solid var(--white);
+}
+
+.apple::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--white);
+}
+/* Shape Image Styles */
+.shape-image {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--primary);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.shape-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.shape-card:hover .shape-image img {
+    transform: scale(1.1);
+}
+
+/* Tetap pertahankan shape visual sebagai fallback */
+.shape-visual {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    position: relative;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 3px solid var(--primary);
+}
+
+/* Body Shape Visuals (sebagai fallback) */
+.hourglass::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 80px;
+    border-radius: 20px;
+    background: var(--white);
+}
+
+.rectangle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 80px;
+    border-radius: 8px;
+    background: var(--white);
+}
+
+.inverted-triangle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-bottom: 80px solid var(--white);
+}
+
+.triangle::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 0;
+    height: 0;
+    border-left: 40px solid transparent;
+    border-right: 40px solid transparent;
+    border-top: 80px solid var(--white);
+}
+
+.apple::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--white);
+}
+/* Result Styles - Tambahkan setelah .result-description */
+.body-shape-result {
+    font-size: 3em;
+    margin: 20px 0;
+    background: linear-gradient(135deg, #e9ecee 0%, #f8f9fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+/* Alternatif warna lain yang bisa digunakan */
+/* 
+.body-shape-result {
+    color: #ff6b6b; // Merah coral
+}
+
+.body-shape-result {
+    color: #6c63ff; // Ungu primary
+}
+
+.body-shape-result {
+    color: #00b894; // Hijau tosca
+}
+
+.body-shape-result {
+    color: #fd79a8; // Pink
+}
+
+.body-shape-result {
+    color: #e17055; // Oranye
+}
+*/
+/* Recommendation Item Styles */
+.recommendation-item {
+    padding: 15px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    border-radius: 8px;
+    margin: 5px 0;
+    border-left: 4px solid transparent;
+}
+
+.recommendation-card.positive .recommendation-item {
+    border-left-color: #4CAF50;
+}
+
+.recommendation-card.negative .recommendation-item {
+    border-left-color: #f44336;
+}
+
+.recommendation-item:hover {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e8f4ff 100%);
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.recommendation-item:last-child {
+    border-bottom: none;
+}
+
+.item-text {
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.click-hint {
+    font-size: 0.85em;
+    color: var(--text-light);
+    opacity: 0.7;
+    transition: var(--transition);
+}
+
+.recommendation-item:hover .click-hint {
+    opacity: 1;
+    color: var(--primary);
+}
+
+/* Modal Styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8);
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background-color: var(--white);
+    margin: 5% auto;
+    padding: 0;
+    border-radius: var(--radius);
+    width: 90%;
+    max-width: 500px;
+    position: relative;
+    animation: modalSlideIn 0.3s ease;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+@keyframes modalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.close-modal {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 1001;
+    color: var(--text);
+    background: var(--white);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.close-modal:hover {
+    background: var(--primary);
+    color: var(--white);
+    transform: rotate(90deg);
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-body img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.modal-info {
+    padding: 25px;
+}
+
+.modal-info h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-size: 1.4em;
+}
+
+.modal-info p {
+    color: var(--text-light);
+    line-height: 1.6;
+    font-size: 1em;
+}
+
+/* Tips Section Styles */
+.tips-section {
+    margin-top: 40px;
+    text-align: center;
+    padding: 30px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e8f4ff 100%);
+    border-radius: var(--radius);
+}
+
+.tips-section h3 {
+    color: var(--primary);
+    margin-bottom: 15px;
+}
+
+.tips-section p {
+    color: var(--text-light);
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+/* Responsive Modal */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+    }
+    
+    .modal-body img {
+        height: 250px;
+    }
+    
+    .modal-info {
+        padding: 20px;
+    }
+    
+    .recommendation-item {
+        padding: 12px;
+    }
+    
+    .click-hint {
+        font-size: 0.8em;
+    }
+}
+/* Modal Styles untuk 4 foto */
+.large-modal {
+    max-width: 900px !important;
+}
+
+.modal-header {
+    padding: 25px 25px 0 25px;
+    text-align: center;
+}
+
+.modal-header h3 {
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.modal-header p {
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Image Grid Styles */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 0 25px 25px 25px;
+}
+
+.image-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+    aspect-ratio: 3/4;
+}
+
+.image-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.image-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.image-item:hover .image-overlay {
+    opacity: 1;
+}
+
+.zoom-icon {
+    font-size: 2em;
+    color: white;
+    transform: scale(0.8);
+    transition: var(--transition);
+}
+
+.image-item:hover .zoom-icon {
+    transform: scale(1);
+}
+
+/* Modal untuk gambar individual */
+.image-modal .modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    margin: 2% auto;
+}
+
+.full-size-image {
+    width: 100%;
+    height: auto;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Responsive Design untuk Grid */
+@media (max-width: 768px) {
+    .large-modal {
+        max-width: 95% !important;
+    }
+    
+    .image-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 0 15px 15px 15px;
+    }
+    
+    .modal-header {
+        padding: 20px 15px 0 15px;
+    }
+    
+    .modal-header h3 {
+        font-size: 1.3em;
+    }
+}
+
+@media (min-width: 1200px) {
+    .image-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/* Animation untuk image items */
+.image-item {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Update click hint */
+.click-hint {
+    font-size: 0.8em;
+    color: var(--primary);
+    opacity: 0.8;
+    font-weight: 500;
+}
